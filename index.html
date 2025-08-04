@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmP - Login</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-color: #f1f1f1;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .login-container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      width: 300px;
+    }
+    .login-container h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2e7d32;
+    }
+    .login-container label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    .login-container input[type="text"],
+    .login-container input[type="password"],
+    .login-container input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .login-container button {
+      width: 100%;
+      background-color: #2e7d32;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .login-container button:hover {
+      background-color: #1b5e20;
+    }
+    .login-container .extra-links {
+      text-align: center;
+      margin-top: 15px;
+    }
+    .login-container .extra-links a {
+      color: #2e7d32;
+      text-decoration: none;
+      margin: 0 5px;
+      cursor: pointer;
+    }
+    .login-container .extra-links a:hover {
+      text-decoration: underline;
+    }
+    #loginMessage {
+      text-align: center;
+      margin-top: 10px;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h1 id="form-title">FarmP Login</h1>
+    <form id="loginForm">
+      <div id="login-fields">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" placeholder="Enter username" required><label for="password">Password:</label>
+    <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+    <button type="submit">Login</button>
+  </div>
+
+  <div id="signup-fields" class="hidden">
+    <label for="newUsername">New Username:</label>
+    <input type="text" id="newUsername" placeholder="Choose a username">
+
+    <label for="newEmail">Email:</label>
+    <input type="email" id="newEmail" placeholder="Enter email">
+
+    <label for="newPassword">New Password:</label>
+    <input type="password" id="newPassword" placeholder="Choose a password">
+
+    <button type="button" onclick="registerUser()">Sign Up</button>
+  </div>
+
+  <div id="forgot-fields" class="hidden">
+    <label for="recoveryEmail">Enter your email to reset password:</label>
+    <input type="email" id="recoveryEmail" placeholder="Email address">
+
+    <button type="button" onclick="recoverPassword()">Recover Password</button>
+  </div>
+</form>
+
+<div class="extra-links">
+  <a onclick="showForm('forgot')">Forgot Password?</a> |
+  <a onclick="showForm('signup')">Sign Up</a> |
+  <a onclick="showForm('login')">Back to Login</a>
+</div>
+
+<p id="loginMessage" style="color: red;"></p>
+
+  </div>  <script>
+    function showForm(type) {
+      document.getElementById('login-fields').classList.add('hidden');
+      document.getElementById('signup-fields').classList.add('hidden');
+      document.getElementById('forgot-fields').classList.add('hidden');
+
+      if (type === 'login') {
+        document.getElementById('form-title').textContent = 'FarmP Login';
+        document.getElementById('login-fields').classList.remove('hidden');
+      } else if (type === 'signup') {
+        document.getElementById('form-title').textContent = 'Sign Up';
+        document.getElementById('signup-fields').classList.remove('hidden');
+      } else if (type === 'forgot') {
+        document.getElementById('form-title').textContent = 'Password Recovery';
+        document.getElementById('forgot-fields').classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      if (username && password) {
+        window.location.href = 'home.html';
+      } else {
+        document.getElementById('loginMessage').textContent = 'Invalid login. Please try again.';
+      }
+    });
+
+    function registerUser() {
+      const newUser = document.getElementById('newUsername').value;
+      const newEmail = document.getElementById('newEmail').value;
+      const newPass = document.getElementById('newPassword').value;
+
+      if (newUser && newEmail && newPass) {
+        alert('Sign up successful! Please login.');
+        showForm('login');
+      } else {
+        document.getElementById('loginMessage').textContent = 'Please fill in all sign-up fields.';
+      }
+    }
+
+    function recoverPassword() {
+      const email = document.getElementById('recoveryEmail').value;
+      if (email) {
+        alert('Password recovery instructions sent to ' + email);
+        showForm('login');
+      } else {
+        document.getElementById('loginMessage').textContent = 'Please enter your recovery email.';
+      }
+    }
+  </script></body>
+</html>

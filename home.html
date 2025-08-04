@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmP - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <header>
+  <img src="FarmP_logo.jpg" alt="FarmP Logo" class="logo">
+  <h1 class="logo-title">FarmP</h1>
+  <nav class="main-nav">
+    <a href="home.html">Home</a>
+    <a href="chat.html">Chat</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="jobs.html">Jobs</a>
+    <a href="profile.html">Profile</a>
+  </nav>
+</header>
+    <h4>FarmP is the online platform where South African farmers come together to connect, share, and support one another.
+
+This is more than just a social space it’s a powerful farming community designed to solve real problems faced by farmers across the country. Whether you’re dealing with crop issues, livestock challenges, equipment needs, or market questions – you’ll find help, advice, and experience from fellow farmers right here.
+
+Share your knowledge and learn from others.
+Buy and sell anything farming-related from tractors and tools to produce and livestock.
+Post or find farming jobs – whether you're hiring or looking for work.
+Unite with farmers across South Africa to grow stronger together.
+
+At FarmP, we believe South African farmers can achieve more when they support each other. This is your space let's build a better farming future, together.</h4>
+    <main>
+    <section class="post-form">
+      <h2>Create a Post</h2>
+      <form id="postForm">
+        <textarea placeholder="Write something about your farm..." required></textarea>
+        <input type="file" accept="image/,video/" multiple>
+        <button type="submit">Post</button>
+      </form>
+    </section><section class="feed">
+  <h2>Latest Posts</h2>
+  <div class="post">
+    <p><strong>Farmer Joe:</strong> Check out my new Cows!</p>
+    <img src="Cows.jpg" alt="Cows on the farm">
+    <div class="comments">
+      <h4>Comments</h4>
+      <div class="comment">Looks amazing!</div>
+      <form class="comment-form">
+        <input type="text" placeholder="Write a comment..." required>
+        <button type="submit">Comment</button>
+      </form>
+    </div>
+  </div>
+  <!-- More posts will appear here -->
+</section>
+
+  </main>  <footer>
+    <p>&copy; 2025 FarmP. All rights reserved.</p>
+  </footer>  <script>
+    // Simulate posting
+    document.getElementById('postForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Post submitted! (This is a demo.)');
+    });
+
+    // Simulate commenting
+    document.querySelectorAll('.comment-form').forEach(form => {
+      form.addEventListener('submit', function(e) {
+        e};
